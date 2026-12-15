@@ -509,6 +509,10 @@ def _migrations():
 
 def test_migration_sqlite_preserves_rows_and_defaults_to_review():
     migrations = _migrations()
+    plant_tag_migration = _load_module(
+        "_regression_plant_tag_migration",
+        ROOT / "alembic/versions/d1f9f13c6495_add_plant_tag_to_plant_diary.py",
+    )
     engine = sa.create_engine("sqlite://")
     try:
         with engine.begin() as conn:
@@ -524,6 +528,7 @@ def test_migration_sqlite_preserves_rows_and_defaults_to_review():
                 conn.execute(sa.text("INSERT INTO webcam_alert (id, user_id, category, status_name, confidence, "
                                      "consecutive_matches, image_url) VALUES (1, 1, 'disease', 'legacy', 0.95, 3, 'keep.jpg')"))
                 migrations[-1].upgrade()
+                plant_tag_migration.upgrade()
             inspector = sa.inspect(conn)
             for table_name in ("user", "disease", "pests", "plant_diary", "webcam_alert"):
                 columns = {column["name"]: column for column in inspector.get_columns(table_name)}
@@ -545,7 +550,11 @@ def test_migration_sqlite_preserves_rows_and_defaults_to_review():
                 else:
                     assert (row["session_id"], row["region_id"], row["image_url"]) == ("legacy", "full-frame", "keep.jpg")
             with Operations.context(MigrationContext.configure(conn)):
+                plant_tag_migration.downgrade()
                 migrations[-1].downgrade()
+            assert "plant_tag" not in {
+                column["name"] for column in sa.inspect(conn).get_columns("plant_diary")
+            }
             for table in ("plant_diary", "webcam_alert"):
                 assert not AUDIT_COLUMNS.intersection(column["name"] for column in sa.inspect(conn).get_columns(table))
                 assert conn.execute(sa.text(f"SELECT count(*) FROM {table}")).scalar_one() == 1

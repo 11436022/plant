@@ -601,6 +601,9 @@ def generate_precise_prescription(
     # --- 步驟 1.5：若首輪 Gemini 看圖診斷已產生專屬病徵與處置，直接採納並串接官方資材，免去二次重複呼叫省時 2~3 秒 ---
     if fallback_suggestion and fallback_treatment and not _is_invalid_text(fallback_suggestion) and not _is_invalid_text(fallback_treatment):
         print(f"[FAST]  直接採納首輪 Gemini 看圖動態處置，免除二次網路請求加速推論：{crop_name} - {status_name}")
+        sugg_out = f"{active_learning_banner}\n{fallback_suggestion}" if active_learning_banner else fallback_suggestion
+        if not image_path:
+            return sugg_out, fallback_treatment, "gemini_multimodal_dynamic_prescription"
         treat_out = apply_indoor_safety_filter(fallback_treatment, is_indoor=is_indoor)
         try:
             from app.services.remedies import search_official_remedies
@@ -609,7 +612,6 @@ def generate_precise_prescription(
                 treat_out = format_remedies_into_treatment(treat_out, rems, is_indoor=is_indoor, has_pet=has_pet)
         except Exception as rem_err:
             print(f"[WARN] 串接官方資材處方失敗: {rem_err}")
-        sugg_out = f"{active_learning_banner}\n{fallback_suggestion}" if active_learning_banner else fallback_suggestion
         return sugg_out, treat_out, "gemini_multimodal_dynamic_prescription"
 
     # --- 步驟 2：MySQL 資料庫無該病害處方 -> 檢索 FAISS 農業部官方專書、官方資材庫並結合 Gemini 動態生成處方 ---

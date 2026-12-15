@@ -24,7 +24,7 @@ def validate_image_content(content: bytes, content_type: str | None) -> FrameMet
         "image/png": "PNG",
         "image/webp": "WEBP",
     }
-    allowed_types = set(mime_formats.keys()) | {"image/*", "application/octet-stream", "binary/octet-stream"}
+    allowed_types = set(mime_formats) | {"image/*"}
     normalized_type = content_type.lower() if content_type else None
     if not content or (normalized_type and normalized_type not in allowed_types):
         raise HTTPException(status_code=400, detail="請上傳非空的植物葉片圖片 (JPG / PNG / WebP)。")
@@ -38,6 +38,8 @@ def validate_image_content(content: bytes, content_type: str | None) -> FrameMet
             image_format = str(image.format or "").upper()
             if image_format not in ("JPEG", "PNG", "WEBP"):
                 raise HTTPException(status_code=400, detail="請上傳標準 JPG、PNG 或 WebP 格式圖片。")
+            if normalized_type in mime_formats and image_format != mime_formats[normalized_type]:
+                raise HTTPException(status_code=400, detail="圖片內容與宣告的格式不符。")
             if width * height > 20_000_000:
                 raise HTTPException(status_code=400, detail="圖片解析度過大 (超過 2000 萬像素)，請調整後再試。")
             # 支援手機直拍 (Portrait) 與橫拍 (Landscape)：長邊需達標、短邊不低於 160px

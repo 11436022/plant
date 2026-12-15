@@ -131,17 +131,6 @@ def create_app() -> FastAPI:
         except Exception as e:
             print(f"[WARN] 自動建立資料表略过: {e}")
 
-        # 🌟 自動將所有使用者帳號開通已驗證狀態，確保任何註冊帳號皆能直接登入
-        try:
-            from app.db.session import engine
-            from sqlalchemy import text
-            with engine.connect() as conn:
-                conn.execute(text("UPDATE user SET is_email_verified = 1 WHERE is_email_verified = 0 OR is_email_verified IS NULL"))
-                conn.commit()
-                print("[DB] 所有使用者信箱驗證狀態已自動開通！")
-        except Exception as e:
-            print(f"[WARN] 自動開通使用者驗證狀態略過: {e}")
-
         # 🌟 先行補齊必要欄位 (如: plant_tag, category, reference_source 等)，確保後續種子與寫入不報錯
         try:
             ensure_auth_schema()
@@ -149,48 +138,6 @@ def create_app() -> FastAPI:
         except Exception as e:
             print(f"[WARN] ensure_auth_schema 略過: {e}")
 
-        # 若是全新空資料庫或病歷日記少於 10 筆，自動執行 latest_seed.sql 補齊 56 筆示範病歷與歷史資料
-        try:
-            from sqlalchemy import text
-            from app.db.session import engine, get_db_connection
-            needs_seed = False
-            diary_cnt = 0
-            try:
-                with engine.connect() as conn:
-                    diary_cnt = conn.execute(text("SELECT count(*) FROM plant_diary")).scalar() or 0
-                if diary_cnt < 10:
-                    needs_seed = True
-            except Exception:
-                needs_seed = True
-
-            if needs_seed:
-                sql_path = Path("latest_seed.sql") if Path("latest_seed.sql").exists() else Path("init_db.sql")
-                if sql_path.exists():
-                    print(f"[DB] 偵測到歷史病歷紀錄不足 ({diary_cnt} 筆)，自動執行 {sql_path.name} 同步 56 筆完整歷史病歷與資料庫紀錄...")
-                    raw_sql = sql_path.read_text(encoding="utf-8").replace("\r\n", "\n")
-                    db_conn = get_db_connection()
-                    with db_conn.cursor() as cur:
-                        for stmt in raw_sql.split(";\n"):
-                            clean_s = stmt.strip()
-                            if clean_s and not clean_s.startswith("--"):
-                                try:
-                                    cur.execute(clean_s)
-                                except Exception:
-                                    pass
-                        # 確保展示帳號 123 擁有這些病歷紀錄 (不論 user_id 為 1 或 2)
-                        try:
-                            cur.execute("SELECT user_id FROM user WHERE username = '123' LIMIT 1")
-                            u123 = cur.fetchone()
-                            if u123:
-                                target_uid = u123["user_id"] if isinstance(u123, dict) else u123[0]
-                                cur.execute("UPDATE plant_diary SET user_id = %s WHERE user_id = 2 OR user_id IS NULL OR user_id = 1", (target_uid,))
-                        except Exception:
-                            pass
-                        db_conn.commit()
-                    db_conn.close()
-                    print("[DB] 56 筆示範病歷日記已成功同步並綁定至帳號 123！")
-        except Exception as seed_err:
-            print(f"[WARN] 檢查/同步資料庫種子略過: {seed_err}")
         # 載入 RAG 知識庫
         try:
             rag.load_knowledge_base()
