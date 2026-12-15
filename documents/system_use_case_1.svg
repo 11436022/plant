@@ -10,19 +10,19 @@
       .boundary { fill: #F8FAF7; stroke: #B5C6B3; stroke-width: 2.5; }
       .case { fill: #ffffff; stroke: #B5C6B3; stroke-width: 2; }
       .shared { fill: #DDEAD7; stroke: #B5C6B3; stroke-width: 2; }
-      .support { fill: #DDEAD7; stroke: #4F7057; stroke-width: 1.7; stroke-dasharray: 7 5; }
+      .support { fill: #ffffff; stroke: #B5C6B3; stroke-width: 2; }
       .line { stroke: #B5C6B3; stroke-width: 1.8; fill: none; }
       .actor-line { stroke: #4F7057; stroke-width: 3; fill: none; }
-      .include { stroke: #4F7057; stroke-width: 1.6; stroke-dasharray: 7 5; fill: none; }
+      .include { stroke: #B5C6B3; stroke-width: 1.6; stroke-dasharray: 7 5; fill: none; }
     </style>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="#4F7057"/>
+      <path d="M0 0 L10 5 L0 10 Z" fill="#B5C6B3"/>
     </marker>
   </defs>
 
   <rect width="1600" height="900" fill="#ffffff"/>
   <text x="60" y="58" class="title">使用個案圖 (Use Case Diagram)</text>
-  <text x="60" y="91" class="subtitle">UC-01～UC-14 與系統功能規格、FDD 的 F1～F6 業務領域完全對齊</text>
+  <text x="60" y="91" class="subtitle">UC-01～UC-15 對應功能需求與 F1～F6 業務領域</text>
 
   <rect x="210" y="112" width="1180" height="730" rx="8" class="boundary"/>
   <text x="800" y="147" text-anchor="middle" class="group">植葉神醫 Plant Doctor</text>
@@ -49,12 +49,12 @@
   <path d="M136 405 C180 400 205 375 230 375" class="line"/>
 
   <!-- User to F2 (UC-04) -->
-  <path d="M136 410 C270 300 430 225 620 225" class="line"/>
+  <path d="M136 380 C 220 300 380 262 620 225" class="line"/>
 
   <!-- User to F3 (UC-05, UC-06, UC-13) -->
-  <path d="M136 418 C390 330 715 225 1000 225" class="line"/>
-  <path d="M136 428 C410 370 720 305 1000 305" class="line"/>
-  <path d="M136 436 C420 405 730 385 1000 385" class="line"/>
+  <path d="M136 415 C 440 455, 930 270, 1000 225" class="line"/>
+  <path d="M136 425 C 440 458, 830 335, 1000 305" class="line"/>
+  <path d="M136 435 C 420 455, 720 395, 1000 385" class="line"/>
 
   <!-- User to F4 (UC-10, UC-11) -->
   <path d="M136 445 C175 485 205 515 220 515" class="line"/>
@@ -64,11 +64,10 @@
   <path d="M136 465 C310 500 465 525 640 525" class="line"/>
   <path d="M136 475 C315 555 475 610 640 610" class="line"/>
 
-  <!-- Admin to F6 (UC-07, UC-12, UC-14) & Shared (UC-09) -->
+  <!-- Admin to F6 (UC-07, UC-12, UC-14) -->
   <path d="M1464 405 C1415 455 1375 525 1335 525" class="line"/>
   <path d="M1464 420 C1415 530 1375 605 1335 605" class="line"/>
   <path d="M1464 432 C1415 580 1375 685 1335 685" class="line"/>
-  <path d="M1464 448 C1300 560 1125 610 960 610" class="line"/>
 
   <!-- ================= F1: Account & Authentication ================= -->
   <text x="380" y="180" text-anchor="middle" class="group">F1 帳號與身分驗證</text>
@@ -79,15 +78,10 @@
   <ellipse cx="380" cy="375" rx="150" ry="30" class="case"/>
   <text x="380" y="381" text-anchor="middle" class="uc">UC-03 使用者登入</text>
 
-  <!-- ================= F2: Image Diagnosis & F5 Support ================= -->
+  <!-- ================= F2: Image Diagnosis ================= -->
   <text x="790" y="180" text-anchor="middle" class="group">F2 植物影像診斷</text>
   <ellipse cx="790" cy="225" rx="170" ry="32" class="case"/>
   <text x="790" y="231" text-anchor="middle" class="uc">UC-04 上傳圖片並取得分析結果</text>
-  <ellipse cx="790" cy="310" rx="170" ry="35" class="support"/>
-  <text x="790" y="305" text-anchor="middle" class="uc">F5 雙模型仲裁、資料庫校驗</text>
-  <text x="790" y="327" text-anchor="middle" class="uc">來源回傳與信心門檻判定</text>
-  <path d="M790 257 V273" class="include" marker-end="url(#arrow)"/>
-  <text x="812" y="274" class="small">&lt;&lt;include&gt;&gt;</text>
 
   <!-- ================= F3: Diagnostic Records & Feedback ================= -->
   <text x="1170" y="180" text-anchor="middle" class="group">F3 診斷紀錄管理</text>
@@ -105,19 +99,13 @@
   <text x="385" y="531" text-anchor="middle" class="uc">與自動警報</text>
   <ellipse cx="385" cy="595" rx="165" ry="30" class="case"/>
   <text x="385" y="601" text-anchor="middle" class="uc">UC-11 管理 Webcam 警報</text>
-  <ellipse cx="385" cy="675" rx="165" ry="32" class="support"/>
-  <text x="385" y="670" text-anchor="middle" class="uc">連續影格結果一致</text>
-  <text x="385" y="691" text-anchor="middle" class="uc">且通過 F5 決策校驗</text>
-  <path d="M550 515 H575 V675 H550" class="include" marker-end="url(#arrow)"/>
-  <text x="583" y="642" class="small">&lt;&lt;include&gt;&gt;</text>
 
-  <!-- ================= Shared Record Maintenance (F3 / F6) ================= -->
-  <text x="800" y="470" text-anchor="middle" class="group">F3 / F6 紀錄維護與管理</text>
+  <!-- ================= Personal Record Maintenance (F3) ================= -->
+  <text x="800" y="470" text-anchor="middle" class="group">F3 個人紀錄維護</text>
   <ellipse cx="800" cy="525" rx="160" ry="30" class="case"/>
   <text x="800" y="531" text-anchor="middle" class="uc">UC-08 編輯診斷備忘筆記</text>
-  <ellipse cx="800" cy="610" rx="160" ry="30" class="shared"/>
-  <text x="800" y="616" text-anchor="middle" class="uc">UC-09 刪除診斷紀錄</text>
-  <text x="800" y="662" text-anchor="middle" class="small">UC-08 限個人筆記；UC-09 管理員具全站維護權限</text>
+  <ellipse cx="800" cy="610" rx="160" ry="30" class="case"/>
+  <text x="800" y="616" text-anchor="middle" class="uc">UC-09 刪除個人診斷紀錄</text>
 
   <!-- ================= F6: Admin Console ================= -->
   <text x="1180" y="470" text-anchor="middle" class="group">F6 管理後台</text>
@@ -127,9 +115,16 @@
   <ellipse cx="1180" cy="605" rx="155" ry="30" class="case"/>
   <text x="1180" y="611" text-anchor="middle" class="uc">UC-12 查詢使用者列表</text>
   <ellipse cx="1180" cy="685" rx="155" ry="30" class="case"/>
-  <text x="1180" y="691" text-anchor="middle" class="uc">UC-14 審核回饋與模型標註</text>
+  <text x="1180" y="691" text-anchor="middle" class="uc">UC-14 回饋審核與主動學習標註微調</text>
+
+  <!-- F5 catalog use case -->
+  <path d="M136 480 C182 580 190 704 232 712 H610" class="line"/>
+  <ellipse cx="800" cy="712" rx="190" ry="42" class="case"/>
+  <text x="800" y="696" text-anchor="middle" class="group">F5 知識資料管理</text>
+  <text x="800" y="719" text-anchor="middle" class="uc">UC-15 官方安全用藥寶典</text>
+  <text x="800" y="741" text-anchor="middle" class="small">搜尋、分類篩選、產品詳情與審定證件</text>
 
   <!-- Bottom Annotation -->
   <rect x="278" y="772" width="1044" height="44" rx="6" fill="#DDEAD7" stroke="#B5C6B3"/>
-  <text x="800" y="800" text-anchor="middle" class="small">F5 是 F2 與 F4 的共用支援功能：同步官方資料、執行雙模型決策校驗與 RAG 檢索，並保留可追溯來源。</text>
+  <text x="800" y="800" text-anchor="middle" class="small">F5 提供診斷與監控的知識校驗，也提供使用者查詢官方資材型錄。</text>
 </svg>
