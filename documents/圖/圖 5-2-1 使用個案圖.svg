@@ -22,7 +22,7 @@
 
   <rect width="1600" height="900" fill="#ffffff"/>
   <text x="60" y="58" class="title">使用個案圖 (Use Case Diagram)</text>
-  <text x="60" y="91" class="subtitle">UC-01～UC-14 與系統功能規格、FDD 的 F1～F6 業務領域完全對齊</text>
+  <text x="60" y="91" class="subtitle">UC-01～UC-15 對應功能需求與 F1～F6 業務領域</text>
 
   <rect x="210" y="112" width="1180" height="730" rx="8" class="boundary"/>
   <text x="800" y="147" text-anchor="middle" class="group">植葉神醫 Plant Doctor</text>
@@ -117,7 +117,14 @@
   <ellipse cx="1180" cy="685" rx="155" ry="30" class="case"/>
   <text x="1180" y="691" text-anchor="middle" class="uc">UC-14 回饋審核與主動學習標註微調</text>
 
+  <!-- F5 catalog use case -->
+  <path d="M136 480 C182 580 190 704 232 712 H610" class="line"/>
+  <ellipse cx="800" cy="712" rx="190" ry="42" class="case"/>
+  <text x="800" y="696" text-anchor="middle" class="group">F5 知識資料管理</text>
+  <text x="800" y="719" text-anchor="middle" class="uc">UC-15 官方安全用藥寶典</text>
+  <text x="800" y="741" text-anchor="middle" class="small">搜尋、分類篩選、產品詳情與審定證件</text>
+
   <!-- Bottom Annotation -->
   <rect x="278" y="772" width="1044" height="44" rx="6" fill="#DDEAD7" stroke="#B5C6B3"/>
-  <text x="800" y="800" text-anchor="middle" class="small">F5 為全系統核心支援引擎：同步官方病蟲害資料庫、執行本地自訓 ConvNeXt 優先快篩、Gemini 雲端兜底與 RAG 防幻覺校驗。</text>
+  <text x="800" y="800" text-anchor="middle" class="small">F5 提供診斷與監控的知識校驗，也提供使用者查詢官方資材型錄。</text>
 </svg>
